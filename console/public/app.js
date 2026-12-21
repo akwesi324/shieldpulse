@@ -160,13 +160,14 @@ function overview() {
   const freeGB = (state.system.freeMemMB / 1024).toFixed(1);
 
   return h('div', { class: 'main-inner' },
+    h('div', { class: 'vigil' }, h('span', { class: 'vigil-word', 'aria-hidden': 'true' }, 'awake'), h('pulse-shield', { 'aria-hidden': 'true' }),
     h('div', { class: 'crumb' }, state.system.hostname),
     h('h1', {}, 'Security Labs Console'),
     h('p', { class: 'lead' }, 'Every SIEM and SOAR lab tool in one place. Choose a tool in the left pane to see its status, start or stop it, and copy example commands.'),
     h('div', { class: 'stats' },
       stat(`${installed}/${tools.length}`, 'tools installed'),
       stat(String(running), 'services running'),
-      stat(`${freeGB} GB`, 'memory free')),
+      stat(`${freeGB} GB`, 'memory free'))),
     liveOverview(),
     h('h2', {}, 'Tools by area'),
     h('div', { class: 'cat-grid' }, state.categories.map((cat) => {

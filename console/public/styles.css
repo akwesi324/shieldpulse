@@ -271,3 +271,14 @@ kbd { font: 12px var(--mono); border: 1px solid var(--border); border-bottom-wid
 
 /* Aurora brand gradient on the product name */
 .brand > span { background: var(--brand-gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* The watch: a shield with a pulse, over a slow radar sweep. */
+.vigil { position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: end; min-height: 440px; margin-bottom: 26px; padding: 28px 32px; border-radius: 22px; color: #eafff4; background: repeating-radial-gradient(circle at 74% 46%, #1d6b4a55 0 1px, transparent 1px 58px), radial-gradient(60% 90% at 74% 46%, #0d4a34, #041a12 70%); }
+.vigil::before { content: ''; position: absolute; z-index: -1; left: 74%; top: 46%; width: 1100px; height: 1100px; translate: -50% -50%; background: conic-gradient(#3dffa133, transparent 60deg); animation: sweep 9s linear infinite; }
+@keyframes sweep { to { rotate: 360deg; } }
+.vigil-word { position: absolute; z-index: -1; left: 20px; top: -0.06em; font: 800 min(19vw, 250px)/0.9 var(--font); letter-spacing: -0.07em; color: #0f5a3f; }
+.vigil pulse-shield { position: absolute; z-index: -1; left: 74%; top: 48%; width: 480px; height: 480px; translate: -50% -50%; } .vigil canvas { width: 100%; height: 100%; }
+.vigil > :is(.crumb, h1, .lead, .stats) { max-width: 520px; } .vigil .crumb, .vigil .lead { color: #bfe9d5; }
+@media (max-width: 900px) { .vigil { padding-top: 300px; } .vigil pulse-shield { left: 50%; top: 170px; width: 340px; height: 340px; } }
+@media (prefers-reduced-motion: reduce) { .vigil::before { animation: none; } }
+.vigil .stats { color: var(--text); }
