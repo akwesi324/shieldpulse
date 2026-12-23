@@ -1,0 +1,15 @@
+/* Masked Group starting guide. A file, because this app's security policy blocks inline styles. */
+.mg-shade{position:fixed;inset:0;z-index:2147483000;background:rgba(10,8,16,.42);animation:mg-in .18s ease-out}
+.mg-ring{position:fixed;z-index:2147483001;border-radius:14px;box-shadow:0 0 0 3px var(--mg-accent),0 0 0 9999px rgba(10,8,16,.42);pointer-events:none;transition:all .22s ease}
+.mg-card{position:fixed;z-index:2147483002;width:min(360px,calc(100vw - 24px));padding:20px 20px 16px;border-radius:18px;background:#fff;color:#1b1722;
+  font:400 15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 18px 60px rgba(0,0,0,.28);animation:mg-up .2s ease-out}
+.mg-card:focus{outline:none}.mg-card h2{margin:0 0 6px;font:700 19px/1.25 inherit;letter-spacing:-.01em;color:inherit}.mg-card p{margin:0 0 14px;color:#4a4453}
+.mg-foot{display:flex;align-items:center;gap:8px}.mg-dots{display:flex;gap:5px;flex:1}.mg-dots i{width:7px;height:7px;border-radius:50%;background:#d9d4df}.mg-dots i.on{background:var(--mg-accent);width:18px;border-radius:4px}
+.mg-card button{min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid transparent;font:600 15px/1 inherit;cursor:pointer}
+.mg-next{background:var(--mg-accent);color:var(--mg-on,#fff)}.mg-back{background:none;border-color:#d9d4df !important;color:inherit}
+.mg-skip{position:absolute;top:10px;right:10px;min-height:36px !important;padding:0 10px !important;background:none;color:#6d6677;font-weight:500 !important}
+.mg-card :focus-visible{outline:3px solid var(--mg-accent);outline-offset:2px}.mg-count{font-size:13px;color:#6d6677;margin-bottom:4px}
+@media (prefers-color-scheme:dark){.mg-card{background:#1e1b24;color:#f2eff6}.mg-card p{color:#c9c2d3}.mg-dots i{background:#4a4453}.mg-back{border-color:#4a4453 !important}.mg-skip,.mg-count{color:#a9a1b4}}
+@media (max-width:560px){.mg-card{left:12px !important;right:12px;bottom:max(12px,env(safe-area-inset-bottom,0px)) !important;top:auto !important;width:auto}}
+@media (prefers-reduced-motion:reduce){.mg-shade,.mg-card{animation:none}.mg-ring{transition:none}}
+@keyframes mg-in{from{opacity:0}}@keyframes mg-up{from{opacity:0;transform:translateY(8px)}}

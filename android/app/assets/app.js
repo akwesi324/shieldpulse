@@ -89,7 +89,20 @@ function clearConfig() { config = null; data = null; window.LabBridge.clearConfi
 
 // ---------------------------------------------------------------- navigation
 
+// ------------------------------------------------------------------ starting guide (Masked Group)
+// Once per paired PC on this phone, on the first dashboard after pairing. Settings has a button to see it again.
+function startingGuide(force = false) {
+  if (!window.MaskedGuide || !config) return;
+  window.MaskedGuide.startGuide({ id: 'shieldpulse-phone:' + config.fingerprint, accent: '#2dd4bf', onAccent: '#042f2e', force, steps: [
+    { title: 'Paired with ' + (config.pc || 'your PC'), body: 'ShieldPulse shows your lab from your phone while you are on the same Wi-Fi as the PC. It is read-only: it cannot start, stop or change anything.' },
+    { title: 'Your lab at a glance', body: 'Live SIEM ingestion, watchlist hits, IDS alerts, playbook runs and the state of each tool.', target: '#view' },
+    { title: 'Refresh', body: 'Pull the latest from the PC. It also refreshes on its own while the app is open.', target: '#refreshBtn' },
+    { title: 'Settings', body: 'See which PC you are paired with, check its certificate, open this guide again, or unpair this phone.', target: '#settingsBtn' },
+  ] });
+}
+
 function go(next) {
+  if (next === 'dashboard') setTimeout(() => startingGuide(), 800);
   screen = next;
   clearInterval(timer);
   const paired = Boolean(config);
@@ -322,6 +335,7 @@ function renderSettings() {
       h('dt', {}, 'Access'), h('dd', {}, 'Read-only'),
       h('dt', {}, 'App version'), h('dd', {}, window.LabBridge.appVersion()))),
     h('button', { class: 'btn', type: 'button', onclick: () => go('dashboard') }, 'Back to dashboard'),
+    h('button', { class: 'btn', type: 'button', onclick: () => { go('dashboard'); setTimeout(() => startingGuide(true), 300); } }, 'Starting guide'),
     h('button', {
       class: 'btn danger', type: 'button',
       onclick: () => { clearConfig(); toast('Unpaired. Also revoke this phone on the PC to remove its access there.'); go('address'); },
