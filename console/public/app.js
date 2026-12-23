@@ -660,3 +660,18 @@ setInterval(refreshLive, LIVE_POLL_MS);
 // Phone status (new pairings, last seen) refreshes while the Connections page is open.
 setInterval(() => { if (selected === 'connections' && !document.hidden) loadPhone(); }, 5000);
 document.addEventListener('visibilitychange', () => { refresh(); refreshLive(); });
+
+// ------------------------------------------------------------------ sign-out and starting guide (Masked Group)
+document.getElementById('signOut').addEventListener('click', async () => { await fetch('/auth/signout', { method: 'POST' }).catch(() => {}); location.replace('/'); });
+function startingGuide(force = false) {
+  import('./masked-guide.js').then((m) => m.startGuide({ id: 'shieldpulse-console', accent: '#0d9488', force, steps: [
+    { title: 'Welcome to ShieldPulse', body: 'This console runs your security labs on this computer: the SIEM, the SOAR tools and CyberChef, with no VMs and no Docker.' },
+    { title: 'Your tools', body: 'Every lab tool, with a dot for its state: running, installed or not installed. Pick one to start, stop or run its actions.', target: '#toolNav' },
+    { title: 'Find a tool', body: 'Type to filter the list.', target: '#filter' },
+    { title: 'Connections', body: 'Save the Elastic login and the n8n API key. They are encrypted for your Windows account and never sent to the browser.', target: '#connLink' },
+    { title: 'Memory', body: 'How much memory the labs are using, so an 8 GB laptop stays usable.', target: '#mem' },
+    { title: 'Come back any time', body: 'This button opens the guide again. Sign out is next to it.', target: '[data-guide-replay]' },
+  ] })).catch(() => {});
+}
+document.querySelector('[data-guide-replay]').addEventListener('click', () => startingGuide(true));
+setTimeout(() => startingGuide(), 800);

@@ -282,3 +282,6 @@ kbd { font: 12px var(--mono); border: 1px solid var(--border); border-bottom-wid
 @media (max-width: 900px) { .vigil { padding-top: 300px; } .vigil pulse-shield { left: 50%; top: 170px; width: 340px; height: 340px; } }
 @media (prefers-reduced-motion: reduce) { .vigil::before { animation: none; } }
 .vigil .stats { color: var(--text); }
+
+.acct-row { display: flex; gap: 6px; margin: 8px 0; }
+.acct-row .btn { flex: 1; min-height: 40px; }

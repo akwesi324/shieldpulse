@@ -7,6 +7,7 @@
   <title>Security Labs Console</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="masked-guide.css" id="mg-style">
 </head>
 <body>
   <div class="app" id="app">
@@ -42,6 +43,7 @@
           <div class="mem-row pane-label"><span>Memory</span><span id="memText">-</span></div>
           <div class="mem-bar"><div class="mem-fill" id="memFill"></div></div>
         </div>
+        <div class="acct-row pane-label"><button class="btn" type="button" data-guide-replay>Guide</button><button class="btn" type="button" id="signOut">Sign out</button></div>
         <div class="legend pane-label">
           <span><i class="dot running"></i>Running</span>
           <span><i class="dot ready"></i>Installed</span>

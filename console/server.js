@@ -20,6 +20,7 @@ const crypto = require('crypto');
 const { execFile, spawn } = require('child_process');
 const live = require('./live');
 const secrets = require('./secrets');
+const auth = require('./auth');
 const lan = require('./lan');
 
 // ---------------------------------------------------------------------------
@@ -496,6 +497,23 @@ const server = http.createServer(async (req, res) => {
   const p = decodeURIComponent(url.pathname);
 
   try {
+    // Sign-in (Masked Group): one console password. The sign-in page and its assets are the only things open.
+    if (req.method === 'GET' && p === '/auth/state') return send(res, 200, { needsSetup: !auth.hasPassword(), signedIn: auth.signedIn(req) });
+    const a = p.match(/^\/auth\/(setup|signin|signout)$/);
+    if (a && req.method === 'POST') {
+      try {
+        if (a[1] === 'signout') return send(res, 200, { ok: true }, { 'Set-Cookie': auth.signout(req) });
+        const body = await readJsonBody(req);
+        const cookie = a[1] === 'setup' ? await auth.setup(body.password) : await auth.signin(body.password);
+        return send(res, 200, { ok: true }, { 'Set-Cookie': cookie });
+      } catch (e) { return send(res, e.status || 400, { error: e.message }); }
+    }
+    if (!auth.signedIn(req)) {
+      if (req.method === 'GET' && p === '/') return serveFile(res, PUBLIC, 'signin.html', { 'Content-Security-Policy': PAGE_CSP });
+      if (req.method === 'GET' && /^\/[\w.-]+\.(js|css|svg|png|ico)$/.test(p)) return serveFile(res, PUBLIC, p.slice(1), { 'Content-Security-Policy': PAGE_CSP });
+      return send(res, 401, { error: 'Sign in to the console first.' });
+    }
+
     if (req.method === 'GET' && p === '/') {
       const html = fs.readFileSync(path.join(PUBLIC, 'index.html'), 'utf8').replace('__CONSOLE_TOKEN__', TOKEN);
       return send(res, 200, html, { 'Content-Type': MIME['.html'], 'Content-Security-Policy': PAGE_CSP });

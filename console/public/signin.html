@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | Security Labs Console</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="signin.css">
+</head>
+<body class="signin-page">
+  <main class="signin-card">
+    <h1>ShieldPulse console</h1>
+    <p class="signin-line" id="line">Checking…</p>
+    <form id="form" hidden>
+      <label>Console password<input id="pw" type="password" required maxlength="200" autocomplete="current-password"></label>
+      <label id="again-row" hidden>Type it again<input id="pw2" type="password" maxlength="200" autocomplete="new-password"></label>
+      <p class="signin-err" id="err" role="alert" hidden></p>
+      <button class="btn primary" id="go" type="submit">Sign in</button>
+    </form>
+    <p class="signin-foot">This console only answers on this computer. &copy; Masked Group 2026. All rights reserved.</p>
+  </main>
+  <script src="signin.js"></script>
+</body>
+</html>

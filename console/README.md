@@ -45,3 +45,9 @@ Sources are refreshed in the background and cached, so the page loads instantly 
 - No npm dependencies: Node's standard library only.
 
 All tools and actions come from [`tools/manifest.json`](../tools/manifest.json), so edit that file to add or change tools.
+
+## Sign-in
+
+The console asks for a password. The first time it opens, you choose one (at least 10 characters). It is stored only as a scrypt hash at `%LOCALAPPDATA%\SecurityLabs\console\console-auth.json`, outside the repo. Sessions last 12 hours of use and end when the console restarts; 10 wrong tries lock sign-in for 15 minutes. To reset a forgotten password, stop the console, delete that file, and start it again.
+
+A short starting guide shows after the first sign-in; the Guide button in the left pane reopens it.
